@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Yuva Marshal Art Taekwondo Training Center
+   Yuva Marshal Taekwondo Training Center
    Static site — all editable content lives in CONFIG below.
    No dependencies, no build step. Edit CONFIG and the page updates.
    ========================================================================== */

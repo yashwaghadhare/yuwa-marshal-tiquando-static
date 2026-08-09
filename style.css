@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Yuva Marshal Art Taekwondo Training Center
+   Yuva Marshal Taekwondo Training Center
    Design system + page styles
 
    THEMING
@@ -1581,6 +1581,30 @@ body.no-scroll { overflow: hidden; }
 @media (max-width:1024px) {
   .header__cta { display: none; }
   .burger { display: flex; }
+
+  /* The drawer below is position:fixed and lives inside .header. An element
+     with backdrop-filter becomes the containing block for its fixed
+     descendants, which would anchor the drawer to the header box instead of
+     the viewport — it ends up header-height tall showing only the first link.
+     Drop the blur here and paint the mobile header solid instead. */
+  .header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg);
+  }
+
+  .header.is-stuck { background: var(--bg); }
+
+  /* .nav leaves the flex row when it becomes fixed, taking its margin-left:auto
+     with it — so the trailing controls need to claim the free space instead. */
+  .theme-toggle { margin-left: auto; }
+
+  /* the open drawer paints over the header, so lift the burger above it —
+     otherwise the close (X) button is buried and there's no way back out */
+  .burger {
+    position: relative;
+    z-index: 101;
+  }
 
   .nav {
     position: fixed;
