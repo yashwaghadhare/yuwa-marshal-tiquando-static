@@ -14,8 +14,8 @@ var CONFIG = {
   hours: 'Evening batches · Monday – Saturday',
 
   phone: {
-    display: '+91 98765 43210',   // shown on the page
-    dial: '+919876543210'         // used in the tel: link — digits only, with country code
+    display: '+91 90672 28636',   // shown on the page
+    dial: '+919067228636'         // used in the tel: link — digits only, with country code
   },
 
   /* ---------------------------------------------------------------------
@@ -28,8 +28,12 @@ var CONFIG = {
     instagram: '',   // e.g. 'https://instagram.com/yourhandle'
     facebook: '',   // e.g. 'https://facebook.com/yourpage'
     youtube: '',   // e.g. 'https://youtube.com/@yourchannel'
-    whatsapp: '919876543210'    // digits only, e.g. '919876543210' — also controls the floating button
+    whatsapp: '919067228636'    // digits only, e.g. '919067228636' — also controls the floating button
   },
+
+  /* Pre-filled text that appears in the visitor's WhatsApp compose box when
+     they tap the WhatsApp icon. Set to '' to open an empty chat instead. */
+  whatsappMessage: 'Hello! I would like to know more about the Taekwondo classes at Yuva Marshal Art Training Centre.',
 
   /* ---------------------------------------------------------------------
      Training branches
@@ -247,7 +251,12 @@ var CONFIG = {
     function urlFor(key) {
       var val = (CONFIG.social[key] || '').trim();
       if (!val) return '';
-      if (key === 'whatsapp') return 'https://wa.me/' + val.replace(/[^0-9]/g, '');
+      if (key === 'whatsapp') {
+        var url = 'https://wa.me/' + val.replace(/[^0-9]/g, '');
+        var msg = (CONFIG.whatsappMessage || '').trim();
+        if (msg) url += '?text=' + encodeURIComponent(msg);
+        return url;
+      }
       return val;
     }
 

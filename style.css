@@ -95,9 +95,11 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  /* the off-canvas nav lives past the right edge — clip it on the root too,
-     otherwise narrow viewports can pick up a phantom horizontal scroll */
-  overflow-x: hidden;
+  /* `clip`, NOT `hidden`. overflow-x:hidden turns this element into a scroll
+     container, and a sticky descendant then has no scrollport to stick to —
+     it kills the sticky header. `clip` guards against stray horizontal
+     overflow without creating a scroll container, so sticky keeps working. */
+  overflow-x: clip;
 }
 
 body {
@@ -108,7 +110,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-wrap: break-word;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
